@@ -2,6 +2,7 @@
 //
 // Features: multiple pipes, scoring, states, restart, VSYNC, tuned physics,
 //           real text HUD ("FLAPPY C", "GAME OVER", numeric score/best).
+#define SDL_MAIN_HANDLED
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
@@ -87,7 +88,8 @@ static void init_pair(int i, float x, PipePair* pipesArr) {
 }
 
 // ---------- Main ----------
-int main(void){
+int main(int argc, char* argv[])
+{
     // SDL init
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) return 1;
     if (TTF_Init() != 0) { SDL_Quit(); return 1; }
